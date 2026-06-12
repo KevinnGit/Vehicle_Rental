@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Vehicle Rental App",
+    "slug": "vehicle-rental-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  }
+}
