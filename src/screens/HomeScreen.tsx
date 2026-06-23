@@ -1,54 +1,53 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   View,
   Text,
   FlatList,
   StyleSheet,
-  SafeAreaView,
   TextInput,
+  Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import VehicleCard from '../components/VehicleCard';
 import { vehiclesData } from '../data/vehicles';
 import { Vehicle } from '../types';
 
-/**
- * HomeScreen Component
- * 
- * Displays a list of available vehicles with search functionality.
- * 
- * Key Learning Concepts:
- * - useState: Manage search query and filtered vehicles list
- * - FlatList: Efficiently render large lists
- * - TextInput: Capture user search input
- * - Conditional rendering: Show search results based on query
- */
-const HomeScreen = ({ navigation }: { navigation: any }) => {
-  // State for search input
+const HomeScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  // State for filtered vehicles list
-  const [vehicles, setVehicles] = useState<Vehicle[]>(vehiclesData);
 
-  const handleSearch = (text: string) => {
-    setSearchQuery(text);
-    if (text === '') {
-      setVehicles(vehiclesData);
-    } else {
-      const filtered = vehiclesData.filter(
-        (vehicle) =>
-          vehicle.name.toLowerCase().includes(text.toLowerCase()) ||
-          vehicle.type.toLowerCase().includes(text.toLowerCase())
-      );
-      setVehicles(filtered);
-    }
-  };
+  const vehicles = useMemo(
+    () =>
+      searchQuery === ''
+        ? vehiclesData
+        : vehiclesData.filter(
+            (vehicle) =>
+              vehicle.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+              vehicle.type.toLowerCase().includes(searchQuery.toLowerCase())
+          ),
+    [searchQuery]
+  );
 
   const handleBookPress = (vehicle: Vehicle) => {
-    navigation.navigate('VehicleDetail', { vehicle });
+    Alert.alert(
+      'Book Vehicle',
+      `You selected ${vehicle.name} at $${vehicle.price}/day. This feature will be available in a future update.`,
+      [{ text: 'OK' }]
+    );
   };
 
   const renderVehicle = ({ item }: { item: Vehicle }) => (
     <VehicleCard vehicle={item} onPress={() => handleBookPress(item)} />
+  );
+
+  const renderEmptyState = () => (
+    <View style={styles.emptyContainer}>
+      <MaterialCommunityIcons name="car-off" size={64} color="#ccc" />
+      <Text style={styles.emptyTitle}>No vehicles found</Text>
+      <Text style={styles.emptySubtext}>
+        Try adjusting your search to find what you're looking for
+      </Text>
+    </View>
   );
 
   return (
@@ -64,7 +63,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
           style={styles.searchInput}
           placeholder="Search vehicles..."
           value={searchQuery}
-          onChangeText={handleSearch}
+          onChangeText={setSearchQuery}
         />
         {searchQuery !== '' && (
           <Text style={styles.resultCount}>{vehicles.length} results</Text>
@@ -75,8 +74,11 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
         data={vehicles}
         renderItem={renderVehicle}
         keyExtractor={(item: Vehicle) => item.id}
-        contentContainerStyle={styles.listContent}
-        scrollEnabled={true}
+        contentContainerStyle={[
+          styles.listContent,
+          vehicles.length === 0 && styles.listContentEmpty,
+        ]}
+        ListEmptyComponent={renderEmptyState}
       />
     </SafeAreaView>
   );
@@ -129,6 +131,27 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 20,
+  },
+  listContentEmpty: {
+    flexGrow: 1,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 32,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#999',
+    marginTop: 12,
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: '#bbb',
+    marginTop: 6,
+    textAlign: 'center',
   },
 });
 

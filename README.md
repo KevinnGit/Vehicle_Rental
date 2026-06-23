@@ -1,153 +1,114 @@
 # Vehicle Rental Mobile App
 
-A beginner-friendly React Native and Expo mobile application for vehicle rental. This app demonstrates essential React Native concepts including navigation, state management, UI components, and user interaction.
+A React Native (Expo) mobile application for browsing and managing vehicle rentals. Built as a learning project demonstrating core React Native concepts.
 
 ## Features
 
-- **Vehicle Listing**: Browse available vehicles with details (seats, transmission, fuel type)
-- **Search Functionality**: Filter vehicles by name or type
-- **Booking Management**: Create and manage vehicle bookings
-- **Bottom Tab Navigation**: Easy navigation between home and bookings screens
-- **Responsive Design**: Works on iOS, Android, and Web platforms
+- **Vehicle Listing** — Browse vehicles with details (seats, transmission, fuel type, price)
+- **Search** — Filter vehicles by name or type in real-time
+- **Booking Management** — View and cancel reservations with confirmation dialogs
+- **Bottom Tab Navigation** — Switch between Home (vehicles) and Bookings screens
+- **Empty States** — Friendly messages when search yields no results or bookings are empty
+- **Responsive** — Works on iOS, Android, and Web
+
+## Tech Stack
+
+| Library | Purpose |
+|---|---|
+| **Expo SDK 54** | Development platform & tooling |
+| **React 19** | UI framework |
+| **React Native 0.81** | Mobile rendering |
+| **React Navigation** | Bottom tab navigator |
+| **Expo Vector Icons** | Icon library (MaterialCommunityIcons) |
+| **TypeScript** | Type safety |
 
 ## Project Structure
 
 ```
 src/
 ├── screens/
-│   ├── HomeScreen.tsx         # Vehicle listing and search
-│   └── BookingsScreen.tsx     # User bookings management
+│   ├── HomeScreen.tsx        # Vehicle listing + search
+│   └── BookingsScreen.tsx    # Booking management
 ├── components/
-│   └── VehicleCard.tsx        # Reusable vehicle card component
+│   └── VehicleCard.tsx       # Reusable vehicle card
 ├── data/
-│   └── vehicles.ts            # Mock vehicle data
+│   └── vehicles.ts           # Sample vehicle data
 └── types/
-    └── index.ts               # TypeScript interfaces
+    └── index.ts              # TypeScript interfaces
 ```
 
-## Key Concepts Covered
-
-### 1. **React Hooks**
-   - `useState`: Manage component state (search query, vehicles, bookings)
-   - `useEffect`: Handle side effects (if needed)
-
-### 2. **Navigation**
-   - Bottom Tab Navigator for switching between screens
-   - Navigation prop passing between screens
-
-### 3. **Component Composition**
-   - Custom VehicleCard component for reusability
-   - Props drilling for data flow
-
-### 4. **State Management**
-   - Local component state for search filtering
-   - Dynamic list rendering based on state changes
-
-### 5. **UI Components**
-   - FlatList for efficient list rendering
-   - TextInput for search functionality
-   - TouchableOpacity for interactive buttons
-   - Icons from Expo Vector Icons
-
-### 6. **Styling**
-   - StyleSheet API for responsive design
-   - Flexbox layout system
-   - SafeAreaView for proper screen spacing
-
-### 7. **TypeScript**
-   - Strong typing with interfaces
-   - Type-safe props in components
-
-## Setup Instructions
+## Quick Start
 
 ### Prerequisites
-- Node.js (v14 or higher)
+
+- Node.js v18+
 - npm or yarn
+- Expo Go (mobile) or Xcode/Android Studio (emulator)
 
-### Installation
+### Setup
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+npm start
+```
 
-2. **Start the development server:**
-   ```bash
-   npm start
-   ```
+Then press `i` (iOS), `a` (Android), or `w` (web) to launch.
 
-3. **Choose your platform:**
-   - Press `i` for iOS simulator (macOS only)
-   - Press `a` for Android emulator
-   - Press `w` for web browser
-   - Scan QR code with Expo Go app (mobile devices)
+### Scripts
 
-### Available Scripts
+| Script | Description |
+|---|---|
+| `npm start` | Start Expo dev server |
+| `npm run android` | Launch on Android emulator |
+| `npm run ios` | Launch on iOS simulator |
+| `npm run web` | Launch in web browser |
+| `npm test` | Run Jest tests |
+| `npx tsc --noEmit` | Type-check without emitting |
 
-- `npm start` - Start the Expo development server
-- `npm run android` - Build and run on Android
-- `npm run ios` - Build and run on iOS
-- `npm run web` - Run in web browser
-
-## How to Use the App
+## Usage
 
 ### Home Screen
-1. View all available vehicles
-2. Use the search bar to filter by vehicle name or type
-3. See vehicle details: seats, transmission, and daily price
-4. Click "Book Now" to proceed with booking
+
+- Scroll through the list of available vehicles
+- Use the search bar to filter by name or type (e.g., "SUV", "Tesla")
+- Tap **Book Now** to initiate a booking
 
 ### Bookings Screen
-1. View all your bookings
-2. See booking status (Confirmed/Pending)
-3. View rental period and total price
-4. Cancel bookings if needed
 
-## Extending the App
+- View all active bookings with status badges (Confirmed / Pending)
+- Check rental period and total price
+- Tap **Cancel Booking** to remove a reservation (with confirmation)
 
-### Ideas to add more features:
-1. **Date Picker**: Implement calendar for selecting rental dates
-2. **Payment Integration**: Add payment gateway
-3. **User Authentication**: Login/signup functionality
-4. **Reviews & Ratings**: User reviews for vehicles
-5. **Real-time Data**: Fetch vehicle data from an API
-6. **Location Services**: GPS integration for pickup locations
-7. **Push Notifications**: Booking confirmations and reminders
+## Concepts Demonstrated
 
-## Dependencies
+- **React Hooks** — `useState`, `useMemo`
+- **Navigation** — Bottom Tab Navigator with typed route params
+- **Components** — Props, composition, reusable UI
+- **Lists** — `FlatList` with `ListEmptyComponent`
+- **Styling** — `StyleSheet`, Flexbox, shadows/elevation
+- **TypeScript** — Interfaces, type imports, strict mode
+- **User Feedback** — `Alert` dialogs, search result counters
+- **State Management** — Local state with derived data via `useMemo`
 
-- **react-native**: Core framework
-- **expo**: Development platform
-- **@react-navigation/native**: Navigation library
-- **@react-navigation/bottom-tabs**: Tab navigation
-- **expo-vector-icons**: Icon library
+## Future Ideas
 
-## Learning Resources
-
-- [React Native Documentation](https://reactnative.dev/)
-- [Expo Documentation](https://docs.expo.dev/)
-- [React Navigation Guide](https://reactnavigation.org/)
-- [React Hooks Guide](https://react.dev/reference/react)
-
-## Tips for Beginners
-
-1. **Read the code comments** in each file to understand the logic
-2. **Try modifying styles** in StyleSheet to see how UI changes
-3. **Add console.logs** to understand state changes
-4. **Test on multiple platforms** to see responsive behavior
-5. **Gradually add features** instead of trying to do everything at once
+- Vehicle detail screen with date picker
+- Payment integration
+- User authentication
+- Real API data fetching
+- Reviews & ratings
+- GPS-based pickup location
+- Push notifications
 
 ## Troubleshooting
 
-- **Dependencies not installing?** Try `npm install --legacy-peer-deps`
-- **Port 8081 already in use?** Kill the process or use a different port
-- **Android emulator not starting?** Check your Android Studio setup
-- **iOS simulator issues?** Ensure Xcode is properly installed
+| Problem | Solution |
+|---|---|
+| `npm install` fails | Try `npm install --legacy-peer-deps` |
+| Port conflict (8081) | Kill existing process or use `--port` flag |
+| Android emulator won't start | Verify Android Studio / SDK setup |
+| iOS simulator issues | Ensure Xcode is installed (macOS only) |
 
 ## License
 
-This is a learning project created for educational purposes.
-
----
-
-Happy coding! Start small and gradually build on these concepts. 🚗
+Educational project — free to use and modify.

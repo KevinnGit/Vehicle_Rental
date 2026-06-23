@@ -8,35 +8,19 @@ import {
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Vehicle } from '../types';
 
-/**
- * Interface for VehicleCard props
- * This defines the shape of data this component expects
- */
 interface VehicleCardProps {
   vehicle: Vehicle;
   onPress: () => void;
 }
 
-/**
- * VehicleCard Component
- * 
- * Reusable component to display a single vehicle with its details.
- * 
- * Key Learning Concepts:
- * - Props: Pass data to component
- * - Props interface: Type-safe component props
- * - Image component: Display vehicle image
- * - TouchableOpacity: Handle user interactions
- * - Flexbox: Layout management
- */
 const VehicleCard = ({ vehicle, onPress }: VehicleCardProps) => {
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress}>
+    <View style={styles.card}>
       <Image source={{ uri: vehicle.image }} style={styles.image} />
       <View style={styles.content}>
         <Text style={styles.name}>{vehicle.name}</Text>
         <Text style={styles.type}>{vehicle.type}</Text>
-        
+
         <View style={styles.details}>
           <View style={styles.detailItem}>
             <MaterialCommunityIcons name="account" size={16} color="#666" />
@@ -46,16 +30,20 @@ const VehicleCard = ({ vehicle, onPress }: VehicleCardProps) => {
             <MaterialCommunityIcons name="speedometer" size={16} color="#666" />
             <Text style={styles.detailText}>{vehicle.transmission}</Text>
           </View>
+          <View style={styles.detailItem}>
+            <MaterialCommunityIcons name="gas-station" size={16} color="#666" />
+            <Text style={styles.detailText}>{vehicle.fuelType}</Text>
+          </View>
         </View>
 
         <View style={styles.footer}>
           <Text style={styles.price}>${vehicle.price}/day</Text>
-          <TouchableOpacity style={styles.button}>
+          <TouchableOpacity style={styles.button} onPress={onPress}>
             <Text style={styles.buttonText}>Book Now</Text>
           </TouchableOpacity>
         </View>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 
